@@ -12,21 +12,23 @@ const NEXT_STATUS = {
   Cancelled: []
 };
 
-const IMG_EXT = "jpg";
+/* ---------- MENU WITH IMAGES ---------- */
 
 const MENU = [
-  { id: "ube-latte", cat: "Drinks", name: "Ube Latte", desc: "Espresso, steamed milk and creamy ube.", price: 135 },
-  { id: "kape-barako", cat: "Drinks", name: "Kapeng Barako", desc: "Bold Batangas coffee, brewed hot.", price: 95 },
-  { id: "caramel-iced", cat: "Drinks", name: "Caramel Iced Coffee", desc: "Cold brew with caramel and milk.", price: 120 },
-  { id: "calamansi-cooler", cat: "Drinks", name: "Calamansi Cooler", desc: "Fresh calamansi, honey and sparkling water.", price: 85 },
-  { id: "ensaymada", cat: "Bread & Pastry", name: "Ensaymada", desc: "Soft brioche with butter, sugar and cheese.", price: 65 },
-  { id: "pandesal", cat: "Bread & Pastry", name: "Pandesal (6 pcs)", desc: "Warm, freshly baked Filipino rolls.", price: 45 },
-  { id: "ube-cheese-roll", cat: "Bread & Pastry", name: "Ube Cheese Roll", desc: "Ube-filled roll with a cheese center.", price: 75 },
-  { id: "banana-bread", cat: "Bread & Pastry", name: "Banana Bread Slice", desc: "Moist banana loaf with walnuts.", price: 70 },
-  { id: "tapsilog", cat: "Meals", name: "Tapsilog", desc: "Beef tapa, garlic rice and fried egg.", price: 160 },
-  { id: "longsilog", cat: "Meals", name: "Longsilog", desc: "Sweet longganisa, garlic rice and egg.", price: 140 },
-  { id: "chicken-sandwich", cat: "Meals", name: "Chicken Sandwich", desc: "Grilled chicken, lettuce and aioli.", price: 150 },
-  { id: "pancit-canton", cat: "Meals", name: "Pancit Canton", desc: "Stir-fried noodles with vegetables.", price: 120 }
+  { id: "ube-latte", cat: "Drinks", name: "Ube Latte", desc: "Espresso, steamed milk and creamy ube.", price: 135, image: "images/ube-latte.jpg" },
+  { id: "kape-barako", cat: "Drinks", name: "Kapeng Barako", desc: "Bold Batangas coffee, brewed hot.", price: 95, image: "images/kape-barako.jpg" },
+  { id: "caramel-iced", cat: "Drinks", name: "Caramel Iced Coffee", desc: "Cold brew with caramel and milk.", price: 120, image: "images/caramel-iced.jpg" },
+  { id: "calamansi-cooler", cat: "Drinks", name: "Calamansi Cooler", desc: "Fresh calamansi, honey and sparkling water.", price: 85, image: "images/calamansi-cooler.jpg" },
+
+  { id: "ensaymada", cat: "Bread & Pastry", name: "Ensaymada", desc: "Soft brioche with butter, sugar and cheese.", price: 65, image: "images/ensaymada.jpg" },
+  { id: "pandesal", cat: "Bread & Pastry", name: "Pandesal (6 pcs)", desc: "Warm, freshly baked Filipino rolls.", price: 45, image: "images/pandesal.jpg" },
+  { id: "ube-cheese-roll", cat: "Bread & Pastry", name: "Ube Cheese Roll", desc: "Ube-filled roll with a cheese center.", price: 75, image: "images/ube-cheese-roll.jpg" },
+  { id: "banana-bread", cat: "Bread & Pastry", name: "Banana Bread Slice", desc: "Moist banana loaf with walnuts.", price: 70, image: "images/banana-bread.jpg" },
+
+  { id: "tapsilog", cat: "Meals", name: "Tapsilog", desc: "Beef tapa, garlic rice and fried egg.", price: 160, image: "images/tapsilog.jpg" },
+  { id: "longsilog", cat: "Meals", name: "Longsilog", desc: "Sweet longganisa, garlic rice and egg.", price: 140, image: "images/longsilog.jpg" },
+  { id: "chicken-sandwich", cat: "Meals", name: "Chicken Sandwich", desc: "Grilled chicken, lettuce and aioli.", price: 150, image: "images/chicken-sandwich.jpg" },
+  { id: "pancit-canton", cat: "Meals", name: "Pancit Canton", desc: "Stir-fried noodles with vegetables.", price: 120, image: "images/pancit-canton.jpg" }
 ];
 
 /* ---------- HELPERS ---------- */
@@ -44,9 +46,8 @@ const esc = (s) =>
     "'": "&#39;"
   }[c]));
 
-const img = (id, alt) =>
-  `<img src="images/${id}.${IMG_EXT}" alt="${esc(alt)}" loading="lazy"
-    onerror="this.onerror=null;this.src='images/image-placeholder.jpg';">`;
+const img = (image, alt) =>
+  <img src="${image}" alt="${esc(alt)}" loading="lazy">;
 
 const find = (id) => MENU.find((m) => m.id === id);
 
@@ -80,7 +81,7 @@ let cart = load(KEY_CART).filter(
 let orders = load(KEY_ORDERS).filter(
   (o) => o && o.ref &&
   Array.isArray(o.items) &&
-  NEXT_STATUS[o.status]
+  Object.prototype.hasOwnProperty.call(NEXT_STATUS, o.status)
 );
 
 let openRef = null;
@@ -114,7 +115,7 @@ function renderMenu() {
 
   $("menuGrid").innerHTML = list.map((p) => `
     <article class="card">
-      ${img(p.id, p.name)}
+      ${img(p.image, p.name)}
 
       <div class="card-body">
         <span class="cat">${esc(p.cat)}</span>
@@ -122,7 +123,9 @@ function renderMenu() {
         <p>${esc(p.desc)}</p>
         <span class="price">${peso(p.price)}</span>
 
-        <button type="button" class="btn btn-primary" data-add="${p.id}">
+        <button type="button"
+          class="btn btn-primary"
+          data-add="${p.id}">
           Add
         </button>
       </div>
@@ -159,8 +162,9 @@ $("menuGrid").addEventListener("click", (e) => {
 
 /* ---------- CART ---------- */
 
-const orderType = () =>
-  document.querySelector('input[name="type"]:checked')?.value || "Pickup";
+const orderType = () => {
+  return document.querySelector('input[name="type"]:checked')?.value || "Pickup";
+};
 
 function calcTotals() {
   const subtotal = cart.reduce(
@@ -201,7 +205,7 @@ function renderCart() {
 
     return `
       <div class="cart-line">
-        ${img(p.id, p.name)}
+        ${img(p.image, p.name)}
 
         <div class="info">
           <strong>${esc(p.name)}</strong><br>
@@ -216,7 +220,8 @@ function renderCart() {
 
         <strong>${peso(p.price * i.qty)}</strong>
 
-        <button type="button" class="btn btn-danger btn-sm"
+        <button type="button"
+          class="btn btn-danger btn-sm"
           data-c="del" data-id="${p.id}">
           Remove
         </button>
@@ -311,7 +316,6 @@ function showErrors(errors, map) {
 
 function newRef() {
   const d = new Date();
-
   const p = 👎 => String(n).padStart(2, "0");
 
   let ref;
@@ -524,8 +528,8 @@ $("recordsList").addEventListener("click", (e) => {
   if (!button) return;
 
   const { act, ref } = button.dataset;
-
   const o = orders.find((x) => x.ref === ref);
+
   if (!o) return;
 
   if (act === "view") {
