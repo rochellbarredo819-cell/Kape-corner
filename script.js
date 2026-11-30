@@ -1,4 +1,3 @@
-
 const DELIVERY_FEE = 40;
 const MAX_QTY = 20;
 
@@ -13,7 +12,7 @@ const NEXT_STATUS = {
   Cancelled: []
 };
 
-const IMG_EXT = "svg";
+const IMG_EXT = "jpg";
 
 const MENU = [
   { id: "ube-latte", cat: "Drinks", name: "Ube Latte", desc: "Espresso, steamed milk and creamy ube.", price: 135 },
@@ -46,7 +45,8 @@ const esc = (s) =>
   }[c]));
 
 const img = (id, alt) =>
-  <img src="images/${id}.${IMG_EXT}" alt="${esc(alt)}" loading="lazy">;
+  `<img src="images/${id}.${IMG_EXT}" alt="${esc(alt)}" loading="lazy"
+    onerror="this.onerror=null;this.src='images/image-placeholder.jpg';">`;
 
 const find = (id) => MENU.find((m) => m.id === id);
 
@@ -89,6 +89,7 @@ let openRef = null;
 
 function toast(msg, bad = false) {
   const t = $("toast");
+  if (!t) return;
 
   t.textContent = msg;
   t.className = "toast show" + (bad ? " bad" : "");
@@ -114,11 +115,13 @@ function renderMenu() {
   $("menuGrid").innerHTML = list.map((p) => `
     <article class="card">
       ${img(p.id, p.name)}
+
       <div class="card-body">
         <span class="cat">${esc(p.cat)}</span>
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.desc)}</p>
         <span class="price">${peso(p.price)}</span>
+
         <button type="button" class="btn btn-primary" data-add="${p.id}">
           Add
         </button>
@@ -133,9 +136,10 @@ $("menuSearch").addEventListener("input", renderMenu);
 $("menuFilter").addEventListener("change", renderMenu);
 
 $("menuGrid").addEventListener("click", (e) => {
-  const id = e.target.dataset.add;
-  if (!id) return;
+  const button = e.target.closest("[data-add]");
+  if (!button) return;
 
+  const id = button.dataset.add;
   const line = cart.find((i) => i.id === id);
 
   if (line && line.qty >= MAX_QTY) {
@@ -156,7 +160,7 @@ $("menuGrid").addEventListener("click", (e) => {
 /* ---------- CART ---------- */
 
 const orderType = () =>
-  document.querySelector('input[name="type"]:checked').value;
+  document.querySelector('input[name="type"]:checked')?.value || "Pickup";
 
 function calcTotals() {
   const subtotal = cart.reduce(
@@ -233,10 +237,12 @@ function renderCart() {
 }
 
 $("cartBox").addEventListener("click", (e) => {
-  const act = e.target.dataset.c;
-  if (!act) return;
+  const button = e.target.closest("[data-c]");
+  if (!button) return;
 
-  const line = cart.find((i) => i.id === e.target.dataset.id);
+  const act = button.dataset.c;
+  const line = cart.find((i) => i.id === button.dataset.id);
+
   if (!line) return;
 
   if (act === "inc") {
@@ -293,8 +299,8 @@ function validateCustomer(v, needAddress) {
 
 function showErrors(errors, map) {
   Object.keys(map).forEach((k) => {
-    const fieldId = map[k];
-    const errorId = "err-" + fieldId;
+    const fieldId = map[k].field;
+    const errorId = map[k].error;
 
     $(errorId).textContent = errors[k] || "";
     $(fieldId).classList.toggle("invalid", Boolean(errors[k]));
@@ -345,9 +351,9 @@ $("orderForm").addEventListener("submit", (e) => {
   const ok = showErrors(
     validateCustomer(v, delivery),
     {
-      name: "custName",
-      phone: "custPhone",
-      address: "custAddress"
+      name: { field: "custName", error: "err-name" },
+      phone: { field: "custPhone", error: "err-phone" },
+      address: { field: "custAddress", error: "err-address" }
     }
   );
 
@@ -514,8 +520,10 @@ $("searchBox").addEventListener("input", renderRecords);
 $("statusFilter").addEventListener("change", renderRecords);
 
 $("recordsList").addEventListener("click", (e) => {
-  const { act, ref } = e.target.dataset;
-  if (!act) return;
+  const button = e.target.closest("[data-act]");
+  if (!button) return;
+
+  const { act, ref } = button.dataset;
 
   const o = orders.find((x) => x.ref === ref);
   if (!o) return;
@@ -628,8 +636,8 @@ $("editForm").addEventListener("submit", (e) => {
   if (!showErrors(
     validateCustomer(v, false),
     {
-      name: "editName",
-      phone: "editPhone"
+      name: { field: "editName", error: "err-editName" },
+      phone: { field: "editPhone", error: "err-editPhone" }
     }
   )) return;
 
