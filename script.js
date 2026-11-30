@@ -1,3 +1,9 @@
+"use strict";
+
+/* =====================================
+   KAPE CORNER - ONLINE ORDERING SYSTEM
+===================================== */
+
 const DELIVERY_FEE = 40;
 const MAX_QTY = 20;
 
@@ -12,23 +18,105 @@ const NEXT_STATUS = {
   Cancelled: []
 };
 
-/* ---------- MENU WITH IMAGES ---------- */
+/* ---------- MENU WITH PICTURE LINKS ---------- */
 
 const MENU = [
-  { id: "ube-latte", cat: "Drinks", name: "Ube Latte", desc: "Espresso, steamed milk and creamy ube.", price: 135, image: "images/ube-latte.jpg" },
-  { id: "kape-barako", cat: "Drinks", name: "Kapeng Barako", desc: "Bold Batangas coffee, brewed hot.", price: 95, image: "images/kape-barako.jpg" },
-  { id: "caramel-iced", cat: "Drinks", name: "Caramel Iced Coffee", desc: "Cold brew with caramel and milk.", price: 120, image: "images/caramel-iced.jpg" },
-  { id: "calamansi-cooler", cat: "Drinks", name: "Calamansi Cooler", desc: "Fresh calamansi, honey and sparkling water.", price: 85, image: "images/calamansi-cooler.jpg" },
-
-  { id: "ensaymada", cat: "Bread & Pastry", name: "Ensaymada", desc: "Soft brioche with butter, sugar and cheese.", price: 65, image: "images/ensaymada.jpg" },
-  { id: "pandesal", cat: "Bread & Pastry", name: "Pandesal (6 pcs)", desc: "Warm, freshly baked Filipino rolls.", price: 45, image: "images/pandesal.jpg" },
-  { id: "ube-cheese-roll", cat: "Bread & Pastry", name: "Ube Cheese Roll", desc: "Ube-filled roll with a cheese center.", price: 75, image: "images/ube-cheese-roll.jpg" },
-  { id: "banana-bread", cat: "Bread & Pastry", name: "Banana Bread Slice", desc: "Moist banana loaf with walnuts.", price: 70, image: "images/banana-bread.jpg" },
-
-  { id: "tapsilog", cat: "Meals", name: "Tapsilog", desc: "Beef tapa, garlic rice and fried egg.", price: 160, image: "images/tapsilog.jpg" },
-  { id: "longsilog", cat: "Meals", name: "Longsilog", desc: "Sweet longganisa, garlic rice and egg.", price: 140, image: "images/longsilog.jpg" },
-  { id: "chicken-sandwich", cat: "Meals", name: "Chicken Sandwich", desc: "Grilled chicken, lettuce and aioli.", price: 150, image: "images/chicken-sandwich.jpg" },
-  { id: "pancit-canton", cat: "Meals", name: "Pancit Canton", desc: "Stir-fried noodles with vegetables.", price: 120, image: "images/pancit-canton.jpg" }
+  {
+    id: "ube-latte",
+    cat: "Drinks",
+    name: "Ube Latte",
+    desc: "Espresso, steamed milk and creamy ube.",
+    price: 135,
+    image: "https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "kape-barako",
+    cat: "Drinks",
+    name: "Kapeng Barako",
+    desc: "Bold Batangas coffee, brewed hot.",
+    price: 95,
+    image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "caramel-iced",
+    cat: "Drinks",
+    name: "Caramel Iced Coffee",
+    desc: "Cold coffee with caramel and milk.",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "calamansi-cooler",
+    cat: "Drinks",
+    name: "Calamansi Cooler",
+    desc: "Refreshing citrus drink.",
+    price: 85,
+    image: "https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "ensaymada",
+    cat: "Bread & Pastry",
+    name: "Ensaymada",
+    desc: "Soft pastry with butter, sugar and cheese.",
+    price: 65,
+    image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "pandesal",
+    cat: "Bread & Pastry",
+    name: "Pandesal (6 pcs)",
+    desc: "Warm, freshly baked Filipino rolls.",
+    price: 45,
+    image: "https://images.unsplash.com/photo-1608198093002-ad4e005484df?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "ube-cheese-roll",
+    cat: "Bread & Pastry",
+    name: "Ube Cheese Roll",
+    desc: "Ube-filled roll with a cheese center.",
+    price: 75,
+    image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "banana-bread",
+    cat: "Bread & Pastry",
+    name: "Banana Bread Slice",
+    desc: "Moist banana bread.",
+    price: 70,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "tapsilog",
+    cat: "Meals",
+    name: "Tapsilog",
+    desc: "Beef tapa, garlic rice and fried egg.",
+    price: 160,
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "longsilog",
+    cat: "Meals",
+    name: "Longsilog",
+    desc: "Longganisa, garlic rice and egg.",
+    price: 140,
+    image: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "chicken-sandwich",
+    cat: "Meals",
+    name: "Chicken Sandwich",
+    desc: "Grilled chicken, lettuce and sauce.",
+    price: 150,
+    image: "https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=700&q=80"
+  },
+  {
+    id: "pancit-canton",
+    cat: "Meals",
+    name: "Pancit Canton",
+    desc: "Stir-fried noodles with vegetables.",
+    price: 120,
+    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=700&q=80"
+  }
 ];
 
 /* ---------- HELPERS ---------- */
@@ -38,7 +126,7 @@ const $ = (id) => document.getElementById(id);
 const peso = 👎 => "₱" + Number(n).toFixed(2);
 
 const esc = (s) =>
-  String(s).replace(/[&<>"']/g, (c) => ({
+  String(s ?? "").replace(/[&<>"']/g, (c) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -46,10 +134,18 @@ const esc = (s) =>
     "'": "&#39;"
   }[c]));
 
-const img = (image, alt) =>
-  <img src="${image}" alt="${esc(alt)}" loading="lazy">;
-
 const find = (id) => MENU.find((m) => m.id === id);
+
+const img = (item) => `
+  <img
+    src="${esc(item.image)}"
+    alt="${esc(item.name)}"
+    class="menu-image"
+    loading="lazy"
+    style="width:100%;height:190px;object-fit:cover;display:block;"
+    onerror="this.onerror=null;this.src='https://placehold.co/600x400?text=Kape+Corner';"
+  >
+`;
 
 /* ---------- STORAGE ---------- */
 
@@ -57,7 +153,7 @@ function load(key) {
   try {
     const data = JSON.parse(localStorage.getItem(key));
     return Array.isArray(data) ? data : [];
-  } catch (e) {
+  } catch {
     return [];
   }
 }
@@ -66,7 +162,7 @@ function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
     return true;
-  } catch (e) {
+  } catch {
     toast("Could not save data in this browser.", true);
     return false;
   }
@@ -74,25 +170,26 @@ function save(key, value) {
 
 let cart = load(KEY_CART).filter(
   (i) => i && find(i.id) &&
-  Number.isInteger(i.qty) &&
-  i.qty > 0 && i.qty <= MAX_QTY
+    Number.isInteger(i.qty) &&
+    i.qty > 0 &&
+    i.qty <= MAX_QTY
 );
 
 let orders = load(KEY_ORDERS).filter(
   (o) => o && o.ref &&
-  Array.isArray(o.items) &&
-  Object.prototype.hasOwnProperty.call(NEXT_STATUS, o.status)
+    Array.isArray(o.items) &&
+    NEXT_STATUS[o.status]
 );
 
 let openRef = null;
 
 /* ---------- TOAST ---------- */
 
-function toast(msg, bad = false) {
+function toast(message, bad = false) {
   const t = $("toast");
   if (!t) return;
 
-  t.textContent = msg;
+  t.textContent = message;
   t.className = "toast show" + (bad ? " bad" : "");
 
   clearTimeout(toast.timer);
@@ -115,7 +212,7 @@ function renderMenu() {
 
   $("menuGrid").innerHTML = list.map((p) => `
     <article class="card">
-      ${img(p.image, p.name)}
+      ${img(p)}
 
       <div class="card-body">
         <span class="cat">${esc(p.cat)}</span>
@@ -126,7 +223,7 @@ function renderMenu() {
         <button type="button"
           class="btn btn-primary"
           data-add="${p.id}">
-          Add
+          Add to Cart
         </button>
       </div>
     </article>
@@ -162,18 +259,19 @@ $("menuGrid").addEventListener("click", (e) => {
 
 /* ---------- CART ---------- */
 
-const orderType = () => {
-  return document.querySelector('input[name="type"]:checked')?.value || "Pickup";
-};
+const orderType = () =>
+  document.querySelector('input[name="type"]:checked')?.value || "Pickup";
 
 function calcTotals() {
   const subtotal = cart.reduce(
-    (s, i) => s + find(i.id).price * i.qty, 0
+    (sum, i) => sum + find(i.id).price * i.qty,
+    0
   );
 
   const fee =
     orderType() === "Delivery" && subtotal > 0
-      ? DELIVERY_FEE : 0;
+      ? DELIVERY_FEE
+      : 0;
 
   return {
     subtotal,
@@ -205,7 +303,7 @@ function renderCart() {
 
     return `
       <div class="cart-line">
-        ${img(p.image, p.name)}
+        ${img(p)}
 
         <div class="info">
           <strong>${esc(p.name)}</strong><br>
@@ -222,7 +320,8 @@ function renderCart() {
 
         <button type="button"
           class="btn btn-danger btn-sm"
-          data-c="del" data-id="${p.id}">
+          data-c="del"
+          data-id="${p.id}">
           Remove
         </button>
       </div>
@@ -284,31 +383,36 @@ function validateCustomer(v, needAddress) {
   const errors = {};
 
   if (v.name.length < 2) {
-    errors.name = "Enter your full name (at least 2 characters).";
+    errors.name = "Enter your full name.";
   } else if (!/^[A-Za-zÑñ .'-]+$/.test(v.name)) {
-    errors.name = "Name may contain letters, spaces, . ' - only.";
+    errors.name = "Please enter a valid name.";
   }
 
   if (!v.phone) {
     errors.phone = "Mobile number is required.";
   } else if (!PH_MOBILE.test(v.phone.replace(/[\s-]/g, ""))) {
-    errors.phone = "Use a valid PH number like 09123456789 or +639123456789.";
+    errors.phone = "Use a valid PH mobile number.";
   }
 
   if (needAddress && v.address.length < 😎 {
-    errors.address = "Delivery address is required (at least 8 characters).";
+    errors.address = "Enter your complete delivery address.";
   }
 
   return errors;
 }
 
-function showErrors(errors, map) {
-  Object.keys(map).forEach((k) => {
-    const fieldId = map[k].field;
-    const errorId = map[k].error;
+function showErrors(errors, fields) {
+  Object.keys(fields).forEach((key) => {
+    const field = fields[key].field;
+    const error = fields[key].error;
 
-    $(errorId).textContent = errors[k] || "";
-    $(fieldId).classList.toggle("invalid", Boolean(errors[k]));
+    if ($(field)) {
+      $(field).classList.toggle("invalid", Boolean(errors[key]));
+    }
+
+    if ($(error)) {
+      $(error).textContent = errors[key] || "";
+    }
   });
 
   return Object.keys(errors).length === 0;
@@ -316,12 +420,13 @@ function showErrors(errors, map) {
 
 function newRef() {
   const d = new Date();
-  const p = 👎 => String(n).padStart(2, "0");
+
+  const pad = 👎 => String(n).padStart(2, "0");
 
   let ref;
 
   do {
-    ref = KC-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)};
+    ref = KC-${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${Math.floor(1000 + Math.random() * 9000)};
   } while (orders.some((o) => o.ref === ref));
 
   return ref;
@@ -334,13 +439,6 @@ $("orderForm").addEventListener("submit", (e) => {
 
   if (cart.length === 0) {
     toast("Your cart is empty. Add items first.", true);
-    return;
-  }
-
-  if (cart.some((i) =>
-    !Number.isInteger(i.qty) || i.qty < 1 || i.qty > MAX_QTY
-  )) {
-    toast("Fix invalid quantities first.", true);
     return;
   }
 
@@ -362,7 +460,7 @@ $("orderForm").addEventListener("submit", (e) => {
   );
 
   if (!ok) {
-    toast("Please fix the highlighted fields.", true);
+    toast("Please check your information.", true);
     return;
   }
 
@@ -432,14 +530,14 @@ function showConfirmation(o) {
   $("confirmation").hidden = false;
 
   $("confirmBox").innerHTML = `
-    <p>Thank you, ${esc(o.name)}! Keep this reference number:</p>
+    <p>Thank you, ${esc(o.name)}!</p>
 
     <p><strong style="font-size:1.4rem">${esc(o.ref)}</strong></p>
 
     <p>
-      Status: <span class="status ${o.status}">${o.status}</span><br>
-      Type: ${esc(o.type)}
-      ${o.address ? " · " + esc(o.address) : ""}<br>
+      Status: ${esc(o.status)}<br>
+      Type: ${esc(o.type)}<br>
+      ${o.address ? "Address: " + esc(o.address) + "<br>" : ""}
       Mobile: ${esc(o.phone)}<br>
       Payment: ${esc(o.payment)}
     </p>
@@ -448,14 +546,15 @@ function showConfirmation(o) {
 
     <p class="muted">Demo only: no real payment was taken.</p>
 
-    <a class="btn btn-primary" href="#records">Go to My orders</a>
+    <a class="btn btn-primary" href="#records">
+      Go to My Orders
+    </a>
   `;
 
   $("confirmation").scrollIntoView();
-  $("confirmBox").focus();
 }
 
-/* ---------- RECORDS ---------- */
+/* ---------- MY ORDERS ---------- */
 
 function renderRecords() {
   $("orderCount").textContent = orders.length;
@@ -485,16 +584,16 @@ function renderRecords() {
     return `
       <article class="card record">
         <strong>${esc(o.ref)}</strong>
-
         <p>${esc(o.name)} · ${esc(o.type)}</p>
 
         <p>
           ${peso(o.total)} ·
-          <span class="status ${o.status}">${o.status}</span>
+          <span class="status ${o.status}">${esc(o.status)}</span>
         </p>
 
         <div class="row">
-          <button class="btn btn-sm" data-act="view" data-ref="${esc(o.ref)}">
+          <button class="btn btn-sm"
+            data-act="view" data-ref="${esc(o.ref)}">
             Details
           </button>
 
@@ -539,10 +638,7 @@ $("recordsList").addEventListener("click", (e) => {
   if (act === "next") {
     const next = NEXT_STATUS[o.status][0];
 
-    if (!next) {
-      toast("Invalid status change.", true);
-      return;
-    }
+    if (!next) return;
 
     o.status = next;
     save(KEY_ORDERS, orders);
@@ -585,9 +681,8 @@ function openDetails(o) {
 
   $("dlgItems").innerHTML = `
     <p>
-      Status: <span class="status ${o.status}">${o.status}</span>
-      · ${esc(o.type)}
-      ${o.address ? " · " + esc(o.address) : ""}<br>
+      Status: ${esc(o.status)} · ${esc(o.type)}<br>
+      ${o.address ? "Address: " + esc(o.address) + "<br>" : ""}
       Payment: ${esc(o.payment)}
     </p>
 
@@ -637,13 +732,15 @@ $("editForm").addEventListener("submit", (e) => {
     address: ""
   };
 
-  if (!showErrors(
+  const ok = showErrors(
     validateCustomer(v, false),
     {
       name: { field: "editName", error: "err-editName" },
       phone: { field: "editPhone", error: "err-editPhone" }
     }
-  )) return;
+  );
+
+  if (!ok) return;
 
   o.name = v.name;
   o.phone = v.phone.replace(/[\s-]/g, "");
@@ -666,7 +763,8 @@ $("loadSample").addEventListener("click", () => {
 
   const mk = (n, name, status, type, items, pay) => {
     const sub = items.reduce(
-      (s, [id, q]) => s + find(id).price * q, 0
+      (s, [id, q]) => s + find(id).price * q,
+      0
     );
 
     const fee = type === "Delivery" ? DELIVERY_FEE : 0;
@@ -679,7 +777,8 @@ $("loadSample").addEventListener("click", () => {
       name,
       phone: "09171234567",
       address: type === "Delivery"
-        ? "45 Sample Ave., Malolos, Bulacan" : "",
+        ? "45 Sample Ave., Malolos, Bulacan"
+        : "",
       notes: "",
       payment: pay + " (simulated)",
 
