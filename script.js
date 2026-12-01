@@ -1,9 +1,3 @@
-"use strict";
-
-/* =========================
-   KAPE CORNER - SCRIPT.JS
-========================= */
-
 const STORAGE_KEY = "kapeCorner.orders.v1";
 const STATUSES = ["Pending", "Preparing", "Ready", "Completed", "Cancelled"];
 const LOCKED = ["Completed", "Cancelled"];
